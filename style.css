@@ -1,0 +1,269 @@
+        :root {
+            --azul-oscuro: #203478;
+            --rojo: #e40e20;
+            --gris-claro: #dadada;
+            --naranja: #f6a02a;
+            --amarillo: #edda3a;
+            --lila: #b3b5dc;
+            --verde: #9ac31c;
+            --white: #ffffff;
+            --font-main: 'Trebuchet MS', 'Futura', sans-serif;
+            --font-sec: 'Roboto', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-sec);
+            color: var(--azul-oscuro);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .navbar-brand {
+            font-family: var(--font-main);
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        /* --- Utilidades --- */
+        .section-padding { padding: 100px 0; }
+        .bg-custom-gradient { background: linear-gradient(135deg, var(--azul-oscuro) 0%, #101a3d 100%); }
+        .text-rojo { color: var(--rojo); }
+
+        /* --- Navbar --- */
+        .navbar {
+    background-color: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: 3px solid var(--rojo);
+}
+        .nav-link {
+    color: var(--azul-oscuro) !important;
+    font-weight: 500;
+    margin: 0 10px;
+    position: relative;
+    }
+        
+        .nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0; height: 2px;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--amarillo);
+    transition: 0.3s;
+}
+.nav-link:hover::after { width: 80%; }
+
+        /* --- Hero Section (Carrusel) --- */
+        #inicio {
+            position: relative;
+        }
+        #inicio .carousel-item {
+            height: 100vh;
+            min-height: 600px;
+            background: var(--azul-oscuro);
+        }
+        .carousel-item img {
+            object-fit: cover;
+            height: 100%;
+            width: 100%;
+            opacity: 0.4;
+        }
+        .carousel-caption {
+            z-index: 2;
+            bottom: 25%;
+            text-align: left;
+        }
+        .hero-title { font-size: clamp(2.5rem, 8vw, 5rem); line-height: 1; }
+
+        /* Shape Divider */
+        .custom-shape-divider-bottom {
+            position: absolute; bottom: 0; left: 0; width: 100%;
+            line-height: 0; transform: rotate(180deg); z-index: 3;
+        }
+        .custom-shape-divider-bottom svg { width: calc(100% + 1.3px); height: 80px; fill: var(--white); }
+
+        /* --- Beneficios (Iconos Animados) --- */
+        .benefit-card {
+            border: none;
+            padding: 30px;
+            border-radius: 20px;
+            transition: 0.4s;
+            background: var(--white);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        .benefit-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(32, 52, 120, 0.15);
+        }
+        .benefit-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            transition: 0.3s;
+        }
+        .benefit-card:hover .benefit-icon { transform: scale(1.2) rotate(10deg); }
+
+
+
+
+
+                /* --- Testimonios (Carrusel Vanilla) --- */
+        .testimonial-container {
+            max-width: 800px; margin: 0 auto;
+            position: relative; overflow: hidden;
+            padding: 40px 20px; /* Solo cambiamos 0 por 20px en padding lateral */
+        }
+        .testimonial-wrapper { display: flex; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .testimonial-item { min-width: 100%; padding: 20px; text-align: center; }
+        .testimonial-card {
+            background: var(--white); border-left: 5px solid var(--rojo);
+            padding: 40px; border-radius: 0 20px 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .carousel-dots { display: flex; justify-content: center; gap: 10px; margin-top: 20px; }
+        .dot { width: 12px; height: 12px; background: var(--gris-claro); border-radius: 50%; cursor: pointer; }
+        .dot.active { background: var(--rojo); width: 30px; border-radius: 10px; }
+
+        /* --- Flechas del Carrusel de Testimonios --- */
+        .testimonial-arrow {
+            position: absolute;
+            top: 42%;
+            transform: translateY(-50%);
+            background: var(--white);
+            border: 2px solid var(--azul-oscuro);
+            color: var(--azul-oscuro);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 0;
+            line-height: 1;
+        }
+        .testimonial-prev { left: 10px; }
+        .testimonial-next { right: 10px; }
+        .testimonial-arrow:hover {
+            background: var(--rojo);
+            color: var(--white);
+            border-color: var(--rojo);
+        }
+
+
+
+
+
+
+        /* --- Flip Cards (Sobre Nosotros) --- */
+        .flip-card {
+            background-color: transparent;
+            width: 100%; height: 300px;
+            perspective: 1000px; cursor: pointer;
+        }
+        .flip-card-inner {
+            position: relative; width: 100%; height: 100%;
+            text-align: center; transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+        .flip-card.active .flip-card-inner { transform: rotateY(180deg); }
+        .flip-card-front, .flip-card-back {
+            position: absolute; width: 100%; height: 100%;
+            backface-visibility: hidden; display: flex;
+            flex-direction: column; align-items: center;
+            justify-content: center; border-radius: 20px; padding: 20px;
+        }
+        .flip-card-front { background: var(--azul-oscuro); color: white; border-bottom: 5px solid var(--amarillo); }
+        .flip-card-back { background: var(--white); color: var(--azul-oscuro); transform: rotateY(180deg); border: 2px solid var(--azul-oscuro); }
+
+        /* --- Estaciones (Timeline) --- */
+        .metro-line {
+            position: relative;
+            padding: 50px 0;
+        }
+
+
+        .metro-line::before {
+    content: '';
+    position: absolute; top: 0; left: 50%; width: 6px; height: 100%;
+    background: var(--azul-oscuro); transform: translateX(-50%);
+}
+
+
+        .station-node {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 40px; position: relative; z-index: 1;
+        }
+        .station-info {
+            width: 45%; padding: 20px; background: var(--white);
+            border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+        .station-info:hover { background: #f9f9f9; transform: scale(1.02); }
+        .station-dot {
+            width: 24px; height: 24px; background: var(--white);
+            border: 5px solid var(--rojo); border-radius: 50%;
+            position: absolute; left: 50%; transform: translateX(-50%);
+        }
+        @media (max-width: 768px) {
+            .metro-line::before { left: 20px; }
+            .station-dot { left: 20px; }
+            .station-info { width: 85%; margin-left: auto; }
+        }
+
+        /* --- News Cards --- */
+        .news-card {
+            border: none; border-radius: 20px; overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05); transition: 0.3s;
+        }
+        .news-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        .news-img {
+            height: 200px;
+            background: linear-gradient(45deg, var(--azul-oscuro), var(--lila));
+            display: flex; align-items: center; justify-content: center; color: white;
+        }
+
+        /* --- Acordeón FAQ --- */
+                    .faq-btn {
+                width: 100%; padding: 20px; text-align: left;
+                background: var(--white); 
+                border: 1px solid var(--gris-claro);
+                font-weight: 600; 
+                display: flex; 
+                justify-content: space-between;
+                border-radius: 10px; 
+                margin-bottom: 10px; 
+                transition: 0.3s;
+                color: var(--azul-oscuro); /* Texto azul oscuro */
+            }
+        .faq-btn.active { background: var(--azul-oscuro); color: white; border-color: var(--azul-oscuro); }
+        .faq-content {
+            max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out;
+            padding: 0 20px; background: #fdfdfd; border-radius: 0 0 10px 10px;
+        }
+
+        /* --- Animaciones Fade-In --- */
+        .reveal { opacity: 0; transform: translateY(30px); transition: 1s all ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* --- Social Links --- */
+        .social-link {
+            width: 60px; height: 60px; display: inline-flex;
+            align-items: center; justify-content: center;
+            border-radius: 50%; background: var(--white);
+            color: var(--azul-oscuro); font-size: 1.5rem;
+            margin: 0 10px; transition: 0.3s; border: 1px solid var(--gris-claro);
+        }
+        .social-link:hover { background: var(--rojo); color: white; transform: rotate(360deg); border-color: var(--rojo); }
+
+        /* --- Form Success --- */
+        .success-overlay {
+            display: none; position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%; background: rgba(32, 52, 120, 0.9);
+            z-index: 9999; justify-content: center; align-items: center; color: white;
+        }

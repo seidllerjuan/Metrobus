@@ -1,0 +1,655 @@
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Portal oficial del Sistema Integral de Transporte (SIT) Metrobús Tampico. Información de rutas, estaciones y atención ciudadana.">
+    <title>SIT Metrobús | Tampico, Tamaulipas</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Roboto:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div id="successOverlay" class="success-overlay" onclick="this.style.display='none'">
+        <div class="text-center p-5 bg-white rounded-4 text-dark shadow-lg">
+            <i class="fas fa-check-circle text-success mb-3" style="font-size: 4rem;"></i>
+            <h2 class="fw-bold">¡Mensaje Enviado!</h2>
+            <p>Gracias por contactarnos. Tu reporte ha sido recibido con éxito.</p>
+            <button class="btn btn-primary px-4"
+                onclick="document.getElementById('successOverlay').style.display='none'">Cerrar</button>
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg fixed-top shadow">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#inicio">
+                <img src="assets/logo.png" alt="Logo SIT Metrobús"
+                    style="height: 45px; width: auto; margin-right: 10px;">
+                <span style="color: #e40e20;" class="fs-4 d-none d-sm-inline">SIT <span
+                        class="text-rojo">METROBÚS</span></span>
+            </a>
+            <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#nosotros">Nosotros</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#estaciones">Estaciones</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#noticias">Noticias</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#quejas">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="inicio">
+        <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="3500">
+            <div class="carousel-inner">
+
+                <!-- Slide 1: Movimiento -->
+                <div class="carousel-item active">
+                    <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1600&q=80"
+                        alt="Metrobús Tampico en Movimiento">
+                    <div class="container carousel-caption">
+                        <h1 class="hero-title fw-bold mb-3">TAMPICO EN <br><span class="text-rojo">MOVIMIENTO</span>
+                        </h1>
+                        <p class="lead fs-4 mb-4">Rapidez, seguridad y tecnología para transformar nuestra ciudad.</p>
+                        <a href="#estaciones" class="btn btn-danger btn-lg rounded-pill px-5 py-3 fw-bold shadow">Ver
+                            Rutas</a>
+                    </div>
+                </div>
+
+                <!-- Slide 2: Conectividad -->
+                <div class="carousel-item">
+                    <img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=1600&q=80"
+                        alt="Conectividad Total SIT">
+                    <div class="container carousel-caption">
+                        <h1 class="hero-title fw-bold mb-3">CONECTIVIDAD <br><span class="text-rojo">TOTAL</span></h1>
+                        <p class="lead fs-4 mb-4">Llegar a tu destino nunca fue tan sencillo y eficiente.</p>
+                        <a href="#noticias" class="btn btn-outline-light btn-lg rounded-pill px-5 py-3 fw-bold">Ver
+                            Noticias</a>
+                    </div>
+                </div>
+
+                <!-- Slide 3: Contacto -->
+                <div class="carousel-item">
+                    <img src="https://images.unsplash.com/photo-1423666639041-f56000c27a9a?auto=format&fit=crop&w=1600&q=80"
+                        alt="Atención Ciudadana SIT Metrobús">
+                    <div class="container carousel-caption">
+                        <h1 class="hero-title fw-bold mb-3">TU VOZ <br><span class="text-rojo">IMPORTA</span></h1>
+                        <p class="lead fs-4 mb-4">Reporta, sugiere y mejora tu experiencia en el Metrobús.</p>
+                        <a href="#quejas"
+                            class="btn btn-warning btn-lg rounded-pill px-5 py-3 fw-bold shadow text-dark">Ir a
+                            Contacto</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="custom-shape-divider-bottom">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"
+                preserveAspectRatio="none">
+                <path
+                    d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"
+                    class="shape-fill"></path>
+            </svg>
+        </div>
+    </section>
+
+    <section class="section-padding bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold reveal">EL FUTURO DE <span class="text-rojo">TAMAULIPAS</span></h2>
+                <div style="width: 80px; height: 4px; background: var(--naranja); margin: 0 auto;"></div>
+            </div>
+            <div class="row g-4 mt-2">
+                <div class="col-md-4 reveal">
+                    <div class="benefit-card">
+                        <div class="benefit-icon text-azul-oscuro"><i class="fas fa-clock text-azul-oscuro"></i></div>
+                        <h3>Puntualidad</h3>
+                        <p>Carriles exclusivos que garantizan tiempos de llegada exactos.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 reveal">
+                    <div class="benefit-card" style="background: var(--gris-claro);">
+                        <div class="benefit-icon text-rojo"><i class="fas fa-shield-alt"></i></div>
+                        <h3>Seguridad</h3>
+                        <p>Monitoreo 24/7 con cámaras C5 y presencia de seguridad en estaciones.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 reveal">
+                    <div class="benefit-card">
+                        <div class="benefit-icon text-verde"><i class="fas fa-leaf"></i></div>
+                        <h3>Ecológico</h3>
+                        <p>Unidades de bajas emisiones que protegen nuestro sistema lagunario.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="section-padding" style="background: #f8f9fa;">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold reveal">ÚNETE A <span class="text-rojo">SIT</span></h2>
+                <p class="lead text-muted">Descubre lo que opinan nuestros usuarios sobre el nuevo sistema de
+                    transporte.</p>
+            </div>
+            <div class="testimonial-container">
+                <!-- Flecha Anterior -->
+                <button class="testimonial-arrow testimonial-prev" onclick="prevSlide()"
+                    aria-label="Testimonio anterior">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <!-- Flecha Siguiente -->
+                <button class="testimonial-arrow testimonial-next" onclick="nextSlide()"
+                    aria-label="Testimonio siguiente">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+
+                <div class="testimonial-wrapper" id="testimonialWrapper">
+                    <div class="testimonial-item">
+                        <div class="testimonial-card">
+                            <p class="fs-4 italic">"Antes tardaba una hora en cruzar la ciudad. Con el Metrobús llego en
+                                20 minutos y con clima. ¡Un cambio total!"</p>
+                            <h5 class="fw-bold mt-3">- Juan Carlos, Usuario diario</h5>
+                        </div>
+                    </div>
+                    <div class="testimonial-item">
+                        <div class="testimonial-card">
+                            <p class="fs-4">"Las estaciones son muy modernas y accesibles. Como adulto mayor, me siento
+                                seguro subiendo y bajando."</p>
+                            <h5 class="fw-bold mt-3">- Doña Elena, Residente de Las Torres</h5>
+                        </div>
+                    </div>
+                    <div class="testimonial-item">
+                        <div class="testimonial-card">
+                            <p class="fs-4">"El sistema de tarjetas es muy práctico, ya no tengo que andar cargando
+                                monedas."</p>
+                            <h5 class="fw-bold mt-3">- Anonimo, Estudiante Universitario</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-dots" id="carouselDots"></div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="nosotros" class="section-padding bg-custom-gradient text-white">
+        <div class="container">
+            <div class="row g-4 text-center">
+                <div class="col-md-4 reveal">
+                    <div class="flip-card" onclick="this.classList.toggle('active')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <i class="fas fa-rocket fs-1 mb-3"></i>
+                                <h2>MISIÓN</h2>
+                                <p>(Toca para ver)</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <h3>Nuestra Misión</h3>
+                                <p>Proveer un sistema de transporte masivo digno, eficiente y tecnológicamente avanzado
+                                    que conecte a las familias de Tampico.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 reveal">
+                    <div class="flip-card" onclick="this.classList.toggle('active')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <i class="fas fa-eye fs-1 mb-3"></i>
+                                <h2>VISIÓN</h2>
+                                <p>(Toca para ver)</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <h3>Nuestra Visión</h3>
+                                <p>Ser el referente nacional de movilidad urbana inteligente y sostenible en el noreste
+                                    de México para el año 2030.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 reveal">
+                    <div class="flip-card" onclick="this.classList.toggle('active')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <i class="fas fa-heart fs-1 mb-3"></i>
+                                <h2>VALORES</h2>
+                                <p>(Toca para ver)</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <h3>Nuestros Valores</h3>
+                                <ul class="list-unstyled">
+                                    <li>Honestidad</li>
+                                    <li>Puntualidad</li>
+                                    <li>Respeto Universal</li>
+                                    <li>Innovación Constante</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="estaciones" class="section-padding">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-3 display-6">LÍNEA TRONCAL <span class="text-rojo">SIT</span></h2>
+            <p class="text-center text-muted mb-5">Da clic en cada estación para conocer sus alrededores</p>
+
+            <div class="metro-line">
+
+                <!-- San Pedro - ROJO -->
+                <div class="station-node reveal"
+                    onclick="openStation('San Pedro', 'Terminal Norte. Punto de enlace estratégico con el municipio de Altamira y zona industrial.', 22.3050, -97.8750)"
+                    style="cursor: pointer;">
+                    <div class="station-info" style="border-right: 5px solid var(--rojo);">
+                        <h4 class="fw-bold">San Pedro</h4>
+                        <small class="text-muted">Terminal Norte - Conexión con Altamira</small>
+                    </div>
+                    <div class="station-dot" style="border-color: var(--rojo);"></div>
+                    <div class="station-info d-none d-md-block" style="visibility:hidden"></div>
+                </div>
+
+                <!-- Arenal - NARANJA -->
+                <div class="station-node reveal"
+                    onclick="openStation('Arenal', 'Zona Comercial Norte. Acceso a plazas, bancos y restaurantes de la zona.', 22.2800, -97.8700)"
+                    style="cursor: pointer;">
+                    <div class="station-info d-none d-md-block" style="visibility:hidden"></div>
+                    <div class="station-dot" style="border-color: var(--naranja);"></div>
+                    <div class="station-info text-end"
+                        style="border-left: 5px solid var(--naranja); border-right: none;">
+                        <h4 class="fw-bold">Arenal</h4>
+                        <small class="text-muted">Zona Comercial Norte</small>
+                    </div>
+                </div>
+
+                <!-- Aeropuerto - AMARILLO -->
+                <div class="station-node reveal"
+                    onclick="openStation('Aeropuerto', 'Interconexión directa con la Terminal Aérea de Tampico. Facilidad para viajeros y personal.', 22.2900, -97.8600)"
+                    style="cursor: pointer;">
+                    <div class="station-info" style="border-right: 5px solid var(--amarillo);">
+                        <h4 class="fw-bold">Aeropuerto</h4>
+                        <small class="text-muted">Interconexión Terminal Aérea</small>
+                    </div>
+                    <div class="station-dot" style="border-color: var(--amarillo);"></div>
+                    <div class="station-info d-none d-md-block" style="visibility:hidden"></div>
+                </div>
+
+                <!-- Plaza Aeropuerto - VERDE -->
+                <div class="station-node reveal"
+                    onclick="openStation('Plaza Aeropuerto', 'Centro Comercial y punto de transbordo. Conecta con rutas alimentadoras.', 22.2850, -97.8650)"
+                    style="cursor: pointer;">
+                    <div class="station-info d-none d-md-block" style="visibility:hidden"></div>
+                    <div class="station-dot" style="border-color: var(--verde);"></div>
+                    <div class="station-info text-end" style="border-left: 5px solid var(--verde); border-right: none;">
+                        <h4 class="fw-bold">Plaza Aeropuerto</h4>
+                        <small class="text-muted">Centro Comercial y Transbordos</small>
+                    </div>
+                </div>
+
+                <!-- Francisco I. Madero - AZUL OSCURO -->
+                <div class="station-node reveal"
+                    onclick="openStation('Francisco I. Madero', 'Ubicada en el corazón de la ciudad. Acceso al Paseo del Chairel y zonas culturales.', 22.2550, -97.8680)"
+                    style="cursor: pointer;">
+                    <div class="station-info" style="border-right: 5px solid var(--azul-oscuro);">
+                        <h4 class="fw-bold">Francisco I. Madero</h4>
+                        <small class="text-muted">Zona Centro / Paseo del Chairel</small>
+                    </div>
+                    <div class="station-dot" style="border-color: var(--azul-oscuro);"></div>
+                    <div class="station-info d-none d-md-block" style="visibility:hidden"></div>
+                </div>
+
+                <!-- Divisoria - LILA -->
+                <div class="station-node reveal"
+                    onclick="openStation('Divisoria', 'Terminal Sur. Límite con Ciudad Madero. Gran afluencia de pasajeros.', 22.2300, -97.8600)"
+                    style="cursor: pointer;">
+                    <div class="station-info d-none d-md-block" style="visibility:hidden"></div>
+                    <div class="station-dot" style="border-color: var(--lila);"></div>
+                    <div class="station-info text-end" style="border-left: 5px solid var(--lila); border-right: none;">
+                        <h4 class="fw-bold">Divisoria</h4>
+                        <small class="text-muted">Terminal Sur - Límite Ciudad Madero</small>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="noticias" class="section-padding bg-light">
+        <div class="container">
+            <h2 class="fw-bold text-center mb-5">ÚLTIMAS <span class="text-rojo">NOTICIAS</span></h2>
+            <div class="row g-4 mb-5">
+
+                <!-- Noticia 1 -->
+                <div class="col-md-4 reveal">
+                    <div class="card news-card h-100"
+                        onclick="openNews('Inicia fase de pruebas en Ruta Troncal', 'Aviso', 'bg-danger', '15 Mayo, 2026', 'Esta semana inician los recorridos de reconocimiento de las nuevas unidades...', 'Las autoridades de movilidad anunciaron que a partir del próximo lunes comenzarán las pruebas operativas en la ruta troncal. Durante las primeras 48 horas, los usuarios registrados podrán abordar sin costo. Se desplegarán 40 unidades articuladas con capacidad para 160 pasajeros cada una. Las estaciones contarán con personal de apoyo para orientar a los ciudadanos sobre el nuevo sistema de prepago y transbordos. Esta fase es crucial para ajustar tiempos y frecuencias antes del lanzamiento oficial.', 'https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=800&q=80')"
+                        style="cursor: pointer;">
+                        <div class="news-img">
+                            <img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=800&q=80"
+                                alt="Pruebas Metrobús" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <div class="card-body">
+                            <span class="badge bg-danger mb-2">Aviso</span>
+                            <h5 class="fw-bold">Inicia fase de pruebas en Ruta Troncal</h5>
+                            <p class="text-muted small">15 Mayo, 2026</p>
+                            <p>Esta semana inician los recorridos de reconocimiento de las nuevas unidades...</p>
+                            <span class="text-danger fw-bold small">Ver más <i
+                                    class="fas fa-arrow-right ms-1"></i></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Noticia 2 -->
+                <div class="col-md-4 reveal">
+                    <div class="card news-card h-100"
+                        onclick="openNews('Cómo obtener tu Tarjeta SIT Digital', 'Trámites', 'bg-primary', '12 Mayo, 2026', 'Ya puedes descargar la App oficial para registrar tu perfil de estudiante...', 'La Secretaría de Transporte lanzó la aplicación oficial SIT Digital disponible para iOS y Android. Los usuarios podrán registrar sus datos, subir una foto y obtener su tarjeta virtual en menos de 24 horas. Estudiantes, adultos mayores y personas con discapacidad recibirán tarifas preferenciales automáticamente. La app también permite consultar saldos, rutas en tiempo real y reportar incidentes directamente desde el celular.', 'https://images.unsplash.com/photo-1512428559087-560fa5ceab42?auto=format&fit=crop&w=800&q=80')"
+                        style="cursor: pointer;">
+                        <div class="news-img">
+                            <img src="https://images.unsplash.com/photo-1512428559087-560fa5ceab42?auto=format&fit=crop&w=800&q=80"
+                                alt="Tarjeta SIT" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <div class="card-body">
+                            <span class="badge bg-primary mb-2">Trámites</span>
+                            <h5 class="fw-bold">Cómo obtener tu Tarjeta SIT Digital</h5>
+                            <p class="text-muted small">12 Mayo, 2026</p>
+                            <p>Ya puedes descargar la App oficial para registrar tu perfil de estudiante...</p>
+                            <span class="text-danger fw-bold small">Ver más <i
+                                    class="fas fa-arrow-right ms-1"></i></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Noticia 3 -->
+                <div class="col-md-4 reveal">
+                    <div class="card news-card h-100"
+                        onclick="openNews('Capacitación a choferes de microbuses', 'Comunidad', 'bg-success', '10 Mayo, 2026', 'Más de 500 conductores se integran al nuevo modelo de transporte formal...', 'Más de 500 operadores de microbuses iniciaron el programa de capacitación intensiva para integrarse al SIT Metrobús. El curso incluye manejo defensivo, atención al cliente, uso de tecnología de prepago y protocolos de seguridad. Los conductores que completen satisfactoriamente las 80 horas de formación recibirán su certificación oficial y podrán operar las unidades alimentadoras que conectarán las colonias con la línea troncal. Ningún trabajador será despedido; al contrario, se formaliza su empleo con prestaciones de ley.', 'https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=800&q=80')"
+                        style="cursor: pointer;">
+                        <div class="news-img">
+                            <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=800&q=80"
+                                alt="Capacitación" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <div class="card-body">
+                            <span class="badge bg-success mb-2">Comunidad</span>
+                            <h5 class="fw-bold">Capacitación a choferes de microbuses</h5>
+                            <p class="text-muted small">10 Mayo, 2026</p>
+                            <p>Más de 500 conductores se integran al nuevo modelo de transporte formal...</p>
+                            <span class="text-danger fw-bold small">Ver más <i
+                                    class="fas fa-arrow-right ms-1"></i></span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Suscripción al boletín -->
+            <div class="row justify-content-center reveal">
+                <div class="col-lg-8">
+                    <div class="bg-azul-oscuro text-white p-5 rounded-4 shadow-lg text-center bg-custom-gradient">
+                        <h3>Suscríbete a nuestro boletín</h3>
+                        <p>Recibe estados de ruta y promociones directamente en tu correo.</p>
+                        <form id="newsletterForm" class="row g-2 mt-3" onsubmit="handleForm(event, 'newsletterForm')">
+                            <div class="col-md-8">
+                                <input type="email" class="form-control form-control-lg rounded-pill px-4"
+                                    placeholder="tu-email@tampico.com" required>
+                            </div>
+                            <div class="col-md-4">
+                                <button type="submit"
+                                    class="btn btn-danger btn-lg rounded-pill w-100 fw-bold">Unirme</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="newsletterOverlay" class="success-overlay" onclick="this.style.display='none'">
+            <div class="text-center p-5 bg-white rounded-4 text-dark shadow-lg">
+                <i class="fas fa-envelope-open-text text-danger mb-3" style="font-size: 4rem;"></i>
+                <h2 class="fw-bold">¡Suscripción Exitosa!</h2>
+                <p>Gracias por unirte a nuestro boletín. Recibirás las últimas noticias del SIT Metrobús directamente en
+                    tu correo.</p>
+                <button class="btn btn-danger px-4 rounded-pill"
+                    onclick="document.getElementById('newsletterOverlay').style.display='none'">Cerrar</button>
+            </div>
+        </div>
+
+    </section>
+
+    <section id="faq" class="section-padding">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <h2 class="text-center fw-bold mb-5">PREGUNTAS <span class="text-rojo">FRECUENTES</span></h2>
+
+                    <div class="faq-item reveal">
+                        <button class="faq-btn" onclick="toggleFaq(this)">
+                            ¿Qué pasará con los microbuses actuales? <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-content">
+                            <p class="p-3">Los concesionarios se están integrando al nuevo modelo como rutas
+                                alimentadoras. Ningún trabajador perderá su empleo; al contrario, se formaliza su
+                                actividad con mejores condiciones laborales.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item reveal">
+                        <button class="faq-btn" onclick="toggleFaq(this)">
+                            ¿Cómo será la cobertura de rutas? <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-content">
+                            <p class="p-3">Habrá una línea troncal principal que recorre las avenidas mayores y "Rutas
+                                Alimentadoras" que entrarán a todas las colonias para llevarte a la estación más
+                                cercana.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item reveal">
+                        <button class="faq-btn" onclick="toggleFaq(this)">
+                            ¿Subirá el costo del pasaje? <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-content">
+                            <p class="p-3">Se manejará una tarifa integrada. Pagas un solo boleto que te permite
+                                transbordar entre alimentadoras y troncal sin costo adicional si es dentro de un rango
+                                de tiempo.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item reveal">
+                        <button class="faq-btn" onclick="toggleFaq(this)">
+                            ¿Qué ventajas tiene el Metrobús sobre los microbuses? <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-content">
+                            <p class="p-3">Aire acondicionado, accesibilidad universal para sillas de ruedas, mayor
+                                espacio, wifi gratuito, cámaras de seguridad y horarios fijos.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item reveal">
+                        <button class="faq-btn" onclick="toggleFaq(this)">
+                            ¿Quién opera el sistema? <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-content">
+                            <p class="p-3">Es una colaboración público-privada supervisada por la Secretaría de
+                                Transporte de Tamaulipas y operada por la empresa SIT Tampico.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item reveal">
+                        <button class="faq-btn" onclick="toggleFaq(this)">
+                            ¿Cuándo entrará en operación? <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-content">
+                            <p class="p-3">La fase de pruebas con público inicia en Junio de 2026, con la operación
+                                comercial completa programada para Agosto.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="quejas" class="section-padding bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-5 reveal">
+                    <h2 class="display-6 fw-bold mb-4">ATENCIÓN <span class="text-rojo">CIUDADANA</span></h2>
+                    <p>Tu opinión nos ayuda a mejorar. Reporta incidentes, sugiere mejoras o comparte tu experiencia en
+                        el sistema.</p>
+                    <div class="mt-4">
+                        <p><i class="fas fa-phone text-rojo me-2"></i> 800-METRO-TAMPICO</p>
+                        <p><i class="fas fa-envelope text-rojo me-2"></i> ayuda@sitmetrobustampico.com</p>
+                    </div>
+                </div>
+                <div class="col-lg-7 reveal">
+                    <div class="card p-4 border-0 shadow-lg rounded-4">
+                        <form id="complaintForm" onsubmit="handleForm(event, 'complaintForm')">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Nombre</label>
+                                    <input type="text" class="form-control" placeholder="Opcional">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Correo</label>
+                                    <input type="email" class="form-control" placeholder="Opcional">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Estación</label>
+                                    <select class="form-select">
+                                        <option value="general">General / No aplica</option>
+                                        <option value="san-pedro">San Pedro</option>
+                                        <option value="arenal">Arenal</option>
+                                        <option value="aeropuerto">Aeropuerto</option>
+                                        <option value="plaza">Plaza Aeropuerto</option>
+                                        <option value="madero">Francisco I. Madero</option>
+                                        <option value="divisoria">Divisoria</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">No. Unidad</label>
+                                    <input type="text" class="form-control" placeholder="Ej: SIT-042">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Mensaje *</label>
+                                    <textarea class="form-control" rows="4" required
+                                        placeholder="Escribe aquí tu comentario o reporte..."></textarea>
+                                </div>
+                                <div class="col-12 text-end">
+                                    <button type="submit" class="btn btn-danger btn-lg px-5 rounded-pill shadow">Enviar
+                                        Reporte</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-azul-oscuro text-white section-padding pb-4 bg-custom-gradient">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-12 mb-4">
+                    <h2 class="text-rojo">SIT <span class="text-white">METROBÚS</span></h2>
+                    <p>Conectando la zona conurbada de Tampico.</p>
+                </div>
+                <div class="col-12">
+                    <div class="social-container mb-4">
+                        <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" class="social-link" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-white opacity-25">
+            <div class="row mt-4">
+                <div class="col-md-6 text-center text-md-start">
+                    <p>&copy; <span id="currentYear"></span> SIT Metrobús. Tampico, Tamaulipas, México.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="#" class="text-white text-decoration-none me-3 small">Aviso de Privacidad</a>
+                    <a href="#" class="text-white text-decoration-none small">Términos de Uso</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Modal para Estaciones -->
+    <div class="modal fade" id="stationModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 overflow-hidden">
+                <div class="modal-header bg-azul-oscuro text-white border-0">
+                    <h5 class="modal-title fw-bold" id="stationTitle">Estación</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <!-- Mapa Embebido -->
+                    <iframe id="stationMap" src="" width="100%" height="350" style="border:0;" allowfullscreen=""
+                        loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    <div class="p-4">
+                        <p id="stationDescription" class="fs-5"></p>
+                        <a id="stationLink" href="#" target="_blank" class="btn btn-outline-danger rounded-pill mt-2">
+                            <i class="fas fa-map-marker-alt me-2"></i>Ver en Google Maps
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Noticias -->
+    <div class="modal fade" id="newsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 overflow-hidden">
+                <div class="modal-header bg-azul-oscuro text-white border-0">
+                    <h5 class="modal-title fw-bold" id="newsTitle">Noticia</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <img id="newsImage" src="" alt="Noticia" class="w-100"
+                        style="max-height: 350px; object-fit: cover;">
+                    <div class="p-4">
+                        <span id="newsBadge" class="badge mb-3"></span>
+                        <p class="text-muted small" id="newsDate"></p>
+                        <p id="newsExcerpt" class="fs-5"></p>
+                        <hr>
+                        <p id="newsFull" class="text-justify"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
